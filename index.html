@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Swiggy Campus Batch — Prototype</title>
+<style>
+:root{--orange:#fc8019;--ink:#18212f;--muted:#667085;--line:#e7eaf0;--bg:#f6f7fb;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+button,input{font:inherit}button{cursor:pointer}
+.top{background:var(--orange);color:#fff;padding:20px max(20px,calc((100vw - 1100px)/2)) 26px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:850;font-size:20px}
+.tag{border:1px solid #ffffff80;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.08em}
+.hero{max-width:1100px;margin:22px auto 0}.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.05;letter-spacing:-1.5px;margin:0 0 10px}
+.hero p{margin:0;max-width:600px;color:#fffde9}.location{margin-top:14px;font-weight:700;font-size:13px}
+.tabs{max-width:1100px;margin:16px auto 0;display:flex;gap:8px}
+.tabs button{border:1px solid #ffffff80;background:transparent;color:#fff;border-radius:99px;padding:7px 16px;font-weight:750;font-size:13px}
+.tabs button.on{background:#fff;color:#b85600}
+.wrap{max-width:1100px;margin:-10px auto 60px;padding:0 18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 8px 28px #1b263510}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.section-head h2{font-size:18px;margin:0}
+.pill{font-size:12px;background:#eaf7ef;color:var(--green);border-radius:99px;padding:5px 10px;font-weight:750}
+.sub{color:var(--muted);font-size:13px}.note{font-size:11px;color:var(--muted);margin-top:12px}
+.fee-card{background:#fff8f1;border:1px solid #ffe2c7;border-radius:14px;padding:15px;margin:14px 0}
+.fee-top{display:flex;justify-content:space-between;align-items:center}.fee-top strong{font-size:26px}
+.range{width:100%;accent-color:var(--orange);margin:12px 0 2px}.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+.bar{height:10px;border-radius:20px;background:#f0f1f4;overflow:hidden;margin:10px 0 6px}.bar i{display:block;height:100%;background:var(--orange);transition:width .4s}
+.unlock{font-size:13px;font-weight:700;color:#b85600}.warn{background:#fdecea;color:var(--red);border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;margin-top:10px;display:none}
+.trade{display:flex;gap:8px;margin-top:12px}.trade div{flex:1;background:#fff;border:1px solid #ffe2c7;border-radius:10px;padding:8px 10px;font-size:12px}.trade b{display:block;font-size:15px}
+.restaurants{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.restaurant{border:1px solid var(--line);border-radius:14px;padding:9px;text-align:left;background:#fff}
+.restaurant.active{border:2px solid var(--orange);padding:8px;background:#fffaf5}
+.foodpic{height:70px;border-radius:10px;display:grid;place-items:center;font-size:38px;background:linear-gradient(135deg,#fff0dc,#ffe0c2);margin-bottom:8px}
+.restaurant strong{display:block;font-size:13px}.restaurant small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+.meal{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.meal-icon{width:56px;height:56px;border-radius:12px;background:#fff0dc;display:grid;place-items:center;font-size:30px}.meal-info{flex:1}.meal-info strong{display:block}
+.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:#fff;border-radius:9px;width:30px;height:30px;font-weight:800}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}.total{font-size:18px;font-weight:850}
+.btn{border:0;border-radius:12px;background:var(--orange);color:#fff;font-weight:800;padding:13px 16px;width:100%;box-shadow:0 5px 12px #fc801933}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.secondary{background:#fff2e8;color:#b85600;box-shadow:none}
+.progressline{height:7px;display:flex;gap:4px;margin:16px 0 8px}.progressline span{flex:1;border-radius:20px;background:#e9ebef}.progressline span.done{background:var(--orange)}
+.step{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}
+.step-icon{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f1f2f5;color:#8a93a2;font-weight:800}
+.step.current .step-icon,.step.done .step-icon{background:#fff0e2;color:#d65e00}.step strong{display:block;font-size:13px}.step small{color:var(--muted);font-size:12px}
+.code{display:none;text-align:center;background:#eaf7ef;border-radius:12px;padding:10px;margin:10px 0;font-weight:800;color:var(--green)}
+.reward{display:none;background:#fff8f1;border:1px solid #ffe2c7;border-radius:12px;padding:12px;margin:10px 0;font-size:13px}
+.lb{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:6px}.lb .bar{flex:1;margin:0}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#18212f;color:#fff;padding:12px 18px;border-radius:12px;display:none;z-index:5}.toast.show{display:block}
+.right{position:sticky;top:16px;align-self:start}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}.kpi{border:1px solid var(--line);border-radius:12px;padding:12px}.kpi b{display:block;font-size:22px}.kpi span{font-size:12px;color:var(--muted)}
+.assume label{display:flex;justify-content:space-between;font-size:13px;margin-top:12px}.assume input{width:100%;accent-color:var(--orange)}
+#ops,#evid{display:none}select{font:inherit;font-weight:800;border:1px solid var(--line);border-radius:6px;background:#fff}
+@media(max-width:760px){.wrap{grid-template-columns:1fr}.right{position:static}.restaurants{gap:6px}.trade{flex-direction:column}}
+</style></head>
+<body>
+<header class="top"><div class="nav"><div class="brand">🛵 Swiggy Campus Batch</div><span class="tag">PROTOTYPE</span></div>
+<div class="hero"><h1>Good food.<br>Shared delivery.</h1><p>Join a scheduled campus batch, pay for your own meal, and split one delivery trip with your hostel mates.</p><div class="location">📍 IIT Gandhinagar · Hostel A pickup point <span style="opacity:.75">· Demo campus</span></div></div>
+<div class="tabs"><button class="on" id="tabS">Student view</button><button id="tabO">Swiggy ops view</button><button id="tabE">Survey evidence</button></div></header>
+
+<main class="wrap" id="student">
+<section class="panel">
+<div class="section-head"><h2>Tonight's batch · Dinner window</h2><span class="pill" id="batchPill">● Open</span></div>
+<div class="sub">Orders close 8:15 PM · Pickup ~8:45 PM · One restaurant per batch · one rider trip to the pickup point</div>
+<div class="fee-card">
+<div class="fee-top"><div><div class="sub">Students in this batch</div><strong id="studentCount">8</strong></div><div style="text-align:right"><div class="sub">Your delivery share</div><strong id="share" style="color:var(--orange)">₹8</strong></div></div>
+<input class="range" id="students" type="range" min="2" max="20" value="8" aria-label="Students in batch"><div class="scale"><span id="scaleL">Preview group size</span><span>20</span></div>
+<div class="bar"><i id="fill"></i></div><div class="unlock" id="unlock"></div>
+<div class="trade"><div><span class="sub">You save vs solo</span><b id="saving">₹52</b></div><div><span class="sub">Extra wait vs solo</span><b><select id="waitSel"><option>10</option><option selected>15</option><option>20</option></select> min</b></div><div><span class="sub">Savings per extra minute</span><b id="perMin">₹3.5</b></div></div>
+<div class="note" id="waitNote" style="margin:8px 0 0"></div><div class="warn" id="warn">Fewer than 4 students: if the batch doesn't fill by cutoff, you're notified and can switch to normal delivery or cancel free.</div>
+</div>
+<div class="section-head"><h2>Choose your restaurant</h2><span class="sub">Pilot: one restaurant per batch</span></div>
+<div class="restaurants" id="restaurants">
+<button class="restaurant active" data-rest="Biryani House"><div class="foodpic">🍛</div><strong>Biryani House</strong><small>₹179+</small></button>
+<button class="restaurant" data-rest="Rolls & Bowls"><div class="foodpic">🌯</div><strong>Rolls &amp; Bowls</strong><small>₹139+</small></button>
+<button class="restaurant" data-rest="Campus Cafe"><div class="foodpic">🍔</div><strong>Campus Cafe</strong><small>₹129+</small></button></div>
+<div class="meal"><div class="meal-icon" id="mealIcon">🍛</div><div class="meal-info"><strong id="mealName">Chicken Biryani</strong><span class="sub" id="mealPrice"></span></div><div class="qty"><button id="minus" aria-label="Decrease">−</button><strong id="quantity">1</strong><button id="plus" aria-label="Increase">+</button></div></div>
+<div class="row"><span class="sub">Food total</span><strong id="foodTotal"></strong></div>
+<div class="row"><span class="sub">Shared delivery fee</span><strong id="feeLine"></strong></div>
+<div class="row total"><span>Your estimated total</span><span id="grandTotal"></span></div>
+<div class="note">Illustrative pricing. Taxes and platform fees excluded. Each student pays individually. No real order or payment is placed.</div>
+<button class="btn" id="join" style="margin-top:12px"></button>
+</section>
+<aside class="panel right">
+<div class="section-head"><h2>Live batch progress</h2><span class="pill" id="statusPill" style="background:#f1f2f5;color:#697386">Preview</span></div>
+<div class="sub" id="statusText"></div>
+<div class="progressline" id="progress"><span></span><span></span><span></span><span></span><span></span></div>
+<div id="steps"></div>
+<div class="code" id="code"></div>
+<div class="reward" id="reward"><b>🔥 Batch streak: 3 dinners</b><br>Unlocked ₹10 off your next batch. Hostel leaderboard this week:
+<div class="lb">Hostel A<div class="bar"><i style="width:82%"></i></div>41</div><div class="lb">Hostel B<div class="bar"><i style="width:60%"></i></div>30</div></div>
+<div class="sub" id="stepStatus" style="margin:10px 0"></div>
+<button class="btn secondary" id="advance" disabled>Simulate next update</button>
+<button class="btn secondary" id="reset" style="display:none;margin-top:8px">Reset demo</button>
+<div class="note">Interactive demo only. Restaurant, payment and delivery integrations are simulated; leaderboard numbers are illustrative.</div>
+</aside></main>
+
+<main class="wrap" id="ops"><section class="panel">
+<div class="section-head"><h2>Swiggy ops view · this batch</h2><span class="pill">Live from student view</span></div>
+<div class="sub">Updates as students join. All inputs are assumptions to replace with pilot data.</div>
+<div class="kpis">
+<div class="kpi"><b id="kOrders">8</b><span>Orders in batch</span></div>
+<div class="kpi"><b id="kTrips">1 vs 8</b><span>Rider trips: batch vs solo</span></div>
+<div class="kpi"><b id="kCost">₹10</b><span>Delivery cost / order (batch)</span></div>
+<div class="kpi"><b id="kSave">₹400</b><span>Net delivery gain vs solo</span></div></div>
+<div class="note" id="kNote"></div></section>
+<aside class="panel assume"><div class="section-head"><h2>Assumptions</h2></div>
+<label>Cost of one solo delivery trip <b id="aF">₹60</b></label><input type="range" id="inF" min="30" max="100" value="60">
+<label>Extra cost per additional drop in a trip <b id="aS">₹3</b></label><input type="range" id="inS" min="0" max="15" value="3">
+<label>Max orders per rider trip <b id="aC">10</b></label><input type="range" id="inC" min="4" max="20" value="10"><label>Delivery fee a student pays solo today <b id="aP">₹35</b></label><input type="range" id="inP" min="15" max="60" value="35">
+<div class="note">Student fee is a tier: ₹30 under 4 students, ₹25 for 4–7, ₹20 for 8–11, ₹15 for 12+ (inside the ₹15–25 band our survey points to). The ₹35 solo fee is our estimate from survey bins (₹200–299 typical bill × 11–15%). Rider costs are placeholders: replace with pilot data.</div></aside></main>
+<main class="wrap" id="evid"><section class="panel"><div class="section-head"><h2>What 50 students told us</h2><span class="pill">Survey n=50 · 5 interviews</span></div><div class="sub">Stated willingness, not observed behaviour. The pilot tests whether it holds.</div><div id="evBars"></div></section>
+<aside class="panel"><div class="section-head"><h2>How it shaped this prototype</h2></div>
+<div class="assume"><label><span>Fee tiers ₹15–25</span></label><div class="sub">74% call ₹11–30 fair; only 10% say ₹0–10. Pricing near ₹10 leaves value unused.</div>
+<label><span>Wait window 10–15 min</span></label><div class="sub">44% accept 10 min or less; only 22% accept 20+.</div>
+<label><span>Start with heavy orderers</span></label><div class="sub">7 of 8 students ordering 5+ times a week said a clear yes to shared pickup (small sample, to test).</div>
+<label><span>Pickup near hostels</span></label><div class="sub">58% yes, 30% maybe, 12% no. The maybes are the conversion target.</div>
+<label><span>Interview theme</span></label><div class="sub">Delivery fees feel disproportionate on small orders. Themes are illustrative, not verbatim quotes.</div></div></aside></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const menu={"Biryani House":{name:"Chicken Biryani",price:179,icon:"🍛"},"Rolls & Bowls":{name:"Paneer Kathi Roll",price:139,icon:"🌯"},"Campus Cafe":{name:"Veggie Burger",price:129,icon:"🍔"}};
+const names=["Batch forming","Orders confirmed","Preparing your food","On the way","Delivered to pickup point"];
+const sub=["Waiting for the order cutoff","Restaurants receive the batch","Restaurants are preparing the meals","One rider is heading to the campus pickup point","Your meal has been delivered to Hostel A"];
+let A={F:60,S:3,C:10,P:35},wait=15,restaurant="Biryani House",qty=1,students=8,joined=false,stage=0,timer=null;
+const $=id=>document.getElementById(id),money=n=>"₹"+n;
+const cost=n=>{const t=Math.ceil(n/A.C);return t*A.F+(n-t)*A.S};
+const fee=n=>n<4?30:n<8?25:n<12?20:15;const nextTier=n=>n<4?4:n<8?8:n<12?12:null;
+function calc(){
+ const f=fee(students),food=menu[restaurant].price*qty,sv=Math.max(0,A.P-f);
+ $('studentCount').textContent=students;$('share').textContent=money(f);$('saving').textContent=money(sv);$('perMin').textContent=money((sv/wait).toFixed(1));
+ $('fill').style.width=(students/20*100)+"%";
+ const m=nextTier(students);$('unlock').textContent=m?(m-students)+" more student"+(m-students>1?"s":"")+" → your fee drops to "+money(fee(m)):"Top tier reached: lowest fee unlocked";
+ $('waitNote').textContent=wait===10?"Matches the 56% of surveyed students who would wait 10+ min.":wait===15?"Between the 56% who would wait 10+ min and the 22% who would wait 20+.":"Only 22% of surveyed students would wait 20+ min. Pilot at 10–15.";
+ $('warn').style.display=students<4?'block':'none';
+ $('mealName').textContent=menu[restaurant].name;$('mealIcon').textContent=menu[restaurant].icon;
+ $('mealPrice').textContent=money(menu[restaurant].price)+" · individual meal";$('quantity').textContent=qty;
+ $('foodTotal').textContent=money(food);$('feeLine').textContent=money(f);$('grandTotal').textContent=money(food+f);
+ $('join').textContent=joined?"You're in this batch":"Join batch · "+money(food+f);$('join').disabled=joined;$('students').disabled=joined;
+ $('scaleL').textContent=joined?"Batch filling live":"Preview group size";
+ document.querySelectorAll('.restaurant').forEach(b=>b.classList.toggle('active',b.dataset.rest===restaurant));
+ const t=Math.ceil(students/A.C);
+ $('kOrders').textContent=students;$('kTrips').textContent=t+" vs "+students;$('kCost').textContent=money(Math.round(cost(students)/students));
+ $('kSave').textContent=money((students*f-cost(students))-students*(A.P-A.F));
+ $('kNote').textContent="Student pays "+money(f)+" (tier fee); batch trip cost is about "+money(Math.round(cost(students)/students))+" per order vs "+money(A.F)+" solo. Net delivery result: "+money(students*f-cost(students))+" batched vs "+money(students*(A.P-A.F))+" solo. Illustrative assumptions to replace with pilot data.";
+ ['F','S','C','P'].forEach(k=>{$('a'+k).textContent=k==='C'?A[k]:money(A[k])});
+}
+function renderStage(){
+ $('steps').innerHTML=names.map((n,i)=>{const d=joined&&i<stage,c=joined&&i===stage;return `<div class="step ${d?'done':''} ${c?'current':''}"><div class="step-icon">${d?'✓':i+1}</div><div><strong>${n}</strong><small>${sub[i]}</small></div></div>`}).join('');
+ document.querySelectorAll('#progress span').forEach((el,i)=>el.classList.toggle('done',joined&&i<=stage));
+ $('statusPill').textContent=joined?(stage===4?'Delivered':'In progress'):'Preview';
+ $('statusPill').style.background=joined?'#eaf7ef':'#f1f2f5';$('statusPill').style.color=joined?'#16834a':'#697386';
+ $('statusText').textContent=joined?sub[stage]+'.':'Your batch is forming. Join to start tracking your order.';
+ $('stepStatus').textContent=joined?'Update '+(stage+1)+' of 5 · '+names[stage]:'No order placed yet';
+ $('advance').disabled=!joined||stage===4;
+ $('advance').textContent=stage===3?'Mark delivered':stage===4?'Order complete':'Simulate next update';
+ $('reset').style.display=joined?'block':'none';
+ $('batchPill').textContent=joined?(stage===0?'● Joined · filling':'● Joined'):'● Open';
+ $('code').style.display=joined&&stage===4?'block':'none';
+ $('code').textContent='Pickup code: '+(1000+students*7+qty);
+ $('reward').style.display=joined&&stage===4?'block':'none';
+}
+function toast(m){$('toast').textContent=m;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2400)}
+function stopFill(){clearInterval(timer);timer=null}
+$('students').oninput=e=>{students=+e.target.value;calc()};
+document.querySelectorAll('.restaurant').forEach(b=>b.onclick=()=>{if(joined)return;restaurant=b.dataset.rest;qty=1;calc()});
+$('minus').onclick=()=>{if(qty>1){qty--;calc()}};$('plus').onclick=()=>{if(qty<5){qty++;calc()}};
+$('join').onclick=()=>{if(joined)return;joined=true;stage=0;calc();renderStage();toast('You joined the campus batch!');
+ stopFill();timer=setInterval(()=>{if(students>=14||stage>0){stopFill();return}students++;$('students').value=students;calc();toast('Another student joined · fee now '+money(fee(students)))},1500)};
+$('advance').onclick=()=>{if(!joined||stage>=4)return;stopFill();stage++;renderStage();toast(stage===4?'Your meal has been delivered!':'Batch updated: '+names[stage])};
+$('reset').onclick=()=>{stopFill();joined=false;stage=0;students=8;$('students').value=8;qty=1;calc();renderStage();toast('Demo reset. You can join again.')};
+[['inF','F'],['inS','S'],['inC','C'],['inP','P']].forEach(([id,k])=>$(id).oninput=e=>{A[k]=+e.target.value;calc()});
+const views={tabS:'student',tabO:'ops',tabE:'evid'};Object.keys(views).forEach(t=>$(t).onclick=()=>Object.keys(views).forEach(k=>{$(views[k]).style.display=k===t?'grid':'none';$(k).className=k===t?'on':''}));
+$('waitSel').onchange=e=>{wait=+e.target.value;calc()};
+const ev=[["Open to a shared pickup point (yes + maybe)",88,"44 of 50"],["Clear yes to shared pickup",58,"29 of 50 (15 maybe, 6 no)"],["Delivery fee is over 10% of the bill",70,"35 of 50"],["Call ₹11–30 a fair delivery fee",74,"37 of 50"],["Would wait 10+ min for cheaper delivery",56,"28 of 50"]];
+$('evBars').innerHTML=ev.map(e=>`<div style="margin:14px 0"><div class="row" style="margin:0"><span>${e[0]}</span><strong>${e[1]}%</strong></div><div class="bar"><i style="width:${e[1]}%"></i></div><div class="sub">${e[2]}</div></div>`).join('');
+calc();renderStage();
+</script></body></html>
