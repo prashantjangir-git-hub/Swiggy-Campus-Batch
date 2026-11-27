@@ -4,7 +4,8 @@
 
 A concept for Swiggy's campus innovation challenge: *What should Swiggy build next for India's college students?*
 
-**Live prototype:** https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/
+**Live prototype:** https://prashantjangir-git-hub.github.io/Swiggy-Campus-Batch/
+
 **Slide deck:** [swiggy_campus_batch_deck_v2.pdf](swiggy_campus_batch_deck_v2.pdf)
 
 > Concept for discussion. This is not an official Swiggy product or proposal.
